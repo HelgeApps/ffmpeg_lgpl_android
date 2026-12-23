@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ---- configure these ----
-NDK=/home/user/Android/Sdk/ndk/23.0.7599858
+NDK=/home/user/Android/Sdk/ndk/28.2.13676358
 API="${API:-23}"
 
 CPU="arm64-v8a"
@@ -48,8 +48,7 @@ build_one() {
     --disable-indev=fbdev --disable-outdev=fbdev \
     --enable-shared \
     --extra-cflags="-O3 -fPIC -DANDROID -Dipv6mr_interface=ipv6mr_ifindex -fasm -Wno-psabi -fno-short-enums -fno-strict-aliasing $ADDI_CFLAGS" \
-    --extra-ldflags="-lm -ldl -llog -Wl,--no-undefined -Wl,-z,noexecstack \
-                     -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 $ADDI_LDFLAGS"
+    --extra-ldflags="-lm -ldl -llog -Wl,--no-undefined -Wl,-z,noexecstack $ADDI_LDFLAGS"
 
   make -j"$(nproc)"
   make install
